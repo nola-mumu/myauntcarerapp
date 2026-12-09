@@ -44,9 +44,7 @@ jobs:
 
     - name: Build Carer App APK
       working-directory: carer_app
-      run: |
-        chmod +x gradlew
-        ./gradlew :app:assembleDebug
+      run: chmod +x gradlew && ./gradlew assembleDebug
 
     - name: Capture Carer Build Diagnostics
       if: always()
@@ -107,9 +105,7 @@ jobs:
 
     - name: Build Controller App APK
       working-directory: controller_app
-      run: |
-        chmod +x gradlew
-        ./gradlew :app:assembleDebug
+      run: chmod +x gradlew && ./gradlew assembleDebug
 
     - name: Capture Controller Build Diagnostics
       if: always()
