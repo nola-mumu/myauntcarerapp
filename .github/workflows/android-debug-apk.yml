@@ -28,8 +28,11 @@ jobs:
 
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
-      with:
-        packages: platform-tools,platforms;android-33,build-tools;33.0.2
+
+    - name: Install Android SDK Packages
+      run: |
+        yes | sdkmanager --licenses
+        sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
     - name: Create local.properties (Carer)
       working-directory: carer_app
@@ -87,8 +90,11 @@ jobs:
 
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
-      with:
-        packages: platform-tools,platforms;android-33,build-tools;33.0.2
+
+    - name: Install Android SDK Packages
+      run: |
+        yes | sdkmanager --licenses
+        sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
     - name: Create local.properties (Controller)
       working-directory: controller_app
