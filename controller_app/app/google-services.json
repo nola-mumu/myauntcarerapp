@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "173617345307",
+    "project_id": "carer-app-e38a1",
+    "storage_bucket": "carer-app-e38a1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:173617345307:android:c44ca74f071c30963c19be",
+        "android_client_info": {
+          "package_name": "dApp.binance.Trading.arfu"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvvU5H0lLdQp2Pc6biXHizuOUP8AsNMBk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:173617345307:android:2caec01b618dbcc83c19be",
+        "android_client_info": {
+          "package_name": "dApp.binance.Trading.controller"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvvU5H0lLdQp2Pc6biXHizuOUP8AsNMBk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
