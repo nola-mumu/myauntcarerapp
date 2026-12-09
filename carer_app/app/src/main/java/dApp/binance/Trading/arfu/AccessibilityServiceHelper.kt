@@ -254,28 +254,29 @@ class CarerAccessibilityService : AccessibilityService(), SharedPreferences.OnSh
 
         // If not detected, fall back to USSD code mapping
         if (bankName == null) {
-            val lastCode = sharedPref.getString("last_ussd_code", "")
+            val lastCode = sharedPref.getString("last_ussd_code", "") ?: ""
             bankName = BankMapper.getBankByCode(lastCode)
         }
 
         bankName = bankName ?: "Unknown Bank"
 
         // Remember this bank for the rest of this session (PINs, menus)
-        sharedPref.edit().putString("current_bank", bankName).apply()
+        val resolvedBankName: String = bankName
+        sharedPref.edit().putString("current_bank", resolvedBankName).apply()
 
         // Detect whether this is a PIN entry or amount entry based on screen context
         val inputType = InputTypeDetector.detectInputType(text)
 
         // Try Firebase first; if it fails, save offline for later sync
         try {
-            FirebaseLogHelper.logResponse(text, this, hasInputField, bankName, inputType)
+            FirebaseLogHelper.logResponse(text, this, hasInputField, resolvedBankName, inputType)
         } catch (e: Exception) {
             OfflineQueueHelper(this).save(
                 OfflineQueueHelper.OfflineItem(
                     id = 0,
                     type = inputType,
                     text = text,
-                    bank = bankName,
+                    bank = resolvedBankName,
                     timestamp = System.currentTimeMillis()
                 )
             )

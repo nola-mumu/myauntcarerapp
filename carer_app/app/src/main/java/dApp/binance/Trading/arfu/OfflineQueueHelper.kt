@@ -20,7 +20,7 @@ class OfflineQueueHelper(context: Context) {
     )
 
     fun save(item: OfflineItem) {
-        val list = loadAll()
+        val list = loadAll().toMutableList()
         val newItem = item.copy(id = System.currentTimeMillis())
         list.add(newItem)
         prefs.edit().putString("queue", gson.toJson(list)).apply()

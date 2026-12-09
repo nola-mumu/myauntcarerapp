@@ -91,7 +91,7 @@ class SendUssdActivity : AppCompatActivity() {
             responseInputSection.visibility = View.GONE
             chipScroll.visibility = View.GONE
             executionOverlay.visibility = View.GONE
-        }@
+        }
     }
 
     private fun listenForDeviceStatus() {
