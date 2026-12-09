@@ -26,15 +26,17 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Setup Android SDK
+    - name: Detect Android SDK
       run: |
-        echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
-        echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
+        echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+        echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+        ls $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 2>/dev/null || echo "sdkmanager not found at expected path"
+        ls $ANDROID_HOME/platform-tools/adb 2>/dev/null || echo "adb not found"
 
     - name: Install Android SDK Packages
       run: |
-        sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
         yes | sdkmanager --licenses
+        sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
     - name: Create local.properties (Carer)
       working-directory: carer_app
@@ -90,15 +92,17 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Setup Android SDK
+    - name: Detect Android SDK
       run: |
-        echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
-        echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
+        echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+        echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+        ls $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 2>/dev/null || echo "sdkmanager not found at expected path"
+        ls $ANDROID_HOME/platform-tools/adb 2>/dev/null || echo "adb not found"
 
     - name: Install Android SDK Packages
       run: |
-        sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
         yes | sdkmanager --licenses
+        sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
     - name: Create local.properties (Controller)
       working-directory: controller_app
