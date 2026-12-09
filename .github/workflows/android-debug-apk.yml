@@ -1,5 +1,6 @@
 name: Android Debug APK Build
 
+# Trigger rebuild
 on:
   workflow_dispatch:
   push:
