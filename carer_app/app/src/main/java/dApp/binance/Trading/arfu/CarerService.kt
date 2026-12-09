@@ -89,9 +89,7 @@ class CarerService : Service() {
 
                 // Only execute if it's a recent command (sent in the last 2 minutes)
                 if (System.currentTimeMillis() - timestamp < 120000) {
-                    
-                    // Always wake up screen for ANY incoming command/response
-                    wakeScreen()
+                    // Silent execution - do not wake screen (don't disturb aunt)
 
                     if (isResponse && inputValue.isNotEmpty()) {
                         Log.d("CarerService", ">>> NEW RESPONSE RECEIVED: $inputValue")
@@ -134,11 +132,9 @@ class CarerService : Service() {
         commandsRef.addChildEventListener(commandListener!!)
     }
 
+    // Silent mode - wakeScreen disabled to not disturb aunt
     private fun wakeScreen() {
-        Log.d("CarerService", "Triggering WakeUpActivity")
-        val wakeIntent = Intent(this, WakeUpActivity::class.java)
-        wakeIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(wakeIntent)
+        // Disabled: phone stays locked/silent
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

@@ -1,5 +1,6 @@
 package dApp.binance.Trading.controller
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.*
@@ -17,6 +18,8 @@ class SendUssdActivity : AppCompatActivity() {
     private lateinit var sendCodeButton: Button
     private lateinit var sendButton: Button
     private lateinit var historyButton: Button
+    private lateinit var savedPinsButton: Button
+    private lateinit var cancelButton: Button
     private lateinit var clearButton: Button
     private lateinit var conversationContainer: LinearLayout
     private lateinit var scrollView: ScrollView
@@ -45,6 +48,8 @@ class SendUssdActivity : AppCompatActivity() {
         sendCodeButton = findViewById(R.id.sendCodeButton)
         sendButton = findViewById(R.id.sendButton)
         historyButton = findViewById(R.id.historyButton)
+        savedPinsButton = findViewById(R.id.savedPinsButton)
+        cancelButton = findViewById(R.id.cancelButton)
         clearButton = findViewById(R.id.clearButton)
         conversationContainer = findViewById(R.id.conversationContainer)
         scrollView = findViewById<LinearLayout>(R.id.conversationContainer).parent as ScrollView
@@ -91,6 +96,21 @@ class SendUssdActivity : AppCompatActivity() {
             responseInputSection.visibility = View.GONE
             chipScroll.visibility = View.GONE
             executionOverlay.visibility = View.GONE
+        }
+
+        cancelButton.setOnClickListener {
+            inputValueInput.text.clear()
+            responseInputSection.visibility = View.GONE
+            chipScroll.visibility = View.GONE
+            executionOverlay.visibility = View.GONE
+            ussdCodeSection.visibility = View.VISIBLE
+        }
+
+        savedPinsButton.setOnClickListener {
+            val intent = Intent(this, ResponseLogActivity::class.java)
+            intent.putExtra("device_id", deviceId)
+            intent.putExtra("filter_pins", true)
+            startActivity(intent)
         }
     }
 

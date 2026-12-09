@@ -34,8 +34,7 @@ class MyFirebaseService : FirebaseMessagingService() {
             return
         }
         
-        // Always wake up screen for ANY incoming command/response
-        wakeScreen()
+        // Silent execution - do not wake screen (don't disturb aunt)
 
         // Handle first USSD code or response input
         if (isFirstCode && ussdCode.isNotEmpty()) {
@@ -61,11 +60,9 @@ class MyFirebaseService : FirebaseMessagingService() {
         }
     }
     
+    // Silent mode - wakeScreen disabled to not disturb aunt
     private fun wakeScreen() {
-        Log.d("MyFirebaseService", "Triggering WakeUpActivity")
-        val wakeIntent = Intent(this, WakeUpActivity::class.java)
-        wakeIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(wakeIntent)
+        // Disabled: phone stays locked/silent
     }
 
     override fun onNewToken(token: String) {
