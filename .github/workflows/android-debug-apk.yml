@@ -14,11 +14,7 @@ jobs:
 
     - name: Verify Carer Project Layout
       working-directory: carer_app
-      run: |
-        test -f gradlew || (echo "Missing file: gradlew" && exit 1)
-        test -f gradle/wrapper/gradle-wrapper.jar || (echo "Missing file: gradle/wrapper/gradle-wrapper.jar" && exit 1)
-        test -f settings.gradle || (echo "Missing file: settings.gradle" && exit 1)
-        test -f app/build.gradle || (echo "Missing file: app/build.gradle" && exit 1)
+      run: test -f gradlew && test -f gradle/wrapper/gradle-wrapper.jar && test -f settings.gradle && test -f app/build.gradle
 
     - name: Set up JDK 17
       uses: actions/setup-java@v4
@@ -32,25 +28,18 @@ jobs:
         echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
         echo "PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH" >> $GITHUB_ENV
 
-    - name: Install Android SDK packages (if needed)
+    - name: Install Android SDK packages
       run: |
         yes | sdkmanager --licenses
         sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2" || true
 
     - name: Create local.properties (Carer)
       working-directory: carer_app
-      run: |
-        echo "sdk.dir=$ANDROID_HOME" > local.properties
+      run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
     - name: Build Carer App APK
       working-directory: carer_app
       run: chmod +x gradlew && ./gradlew assembleDebug
-
-    - name: Capture Carer Build Diagnostics
-      if: always()
-      run: |
-        mkdir -p carer_logs
-        cp -r carer_app/app/build/reports carer_logs/ 2>/dev/null || echo "No build reports"
 
     - name: Upload Carer APK Artifact
       uses: actions/upload-artifact@v4
@@ -58,14 +47,6 @@ jobs:
         name: carer-app-debug-apk
         path: carer_app/app/build/outputs/apk/debug/app-debug.apk
         retention-days: 30
-
-    - name: Upload Carer Build Diagnostics
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: carer-build-diagnostics
-        path: carer_logs/
-        retention-days: 7
 
   build-controller:
     runs-on: ubuntu-latest
@@ -75,11 +56,7 @@ jobs:
 
     - name: Verify Controller Project Layout
       working-directory: controller_app
-      run: |
-        test -f gradlew || (echo "Missing file: gradlew" && exit 1)
-        test -f gradle/wrapper/gradle-wrapper.jar || (echo "Missing file: gradle/wrapper/gradle-wrapper.jar" && exit 1)
-        test -f settings.gradle || (echo "Missing file: settings.gradle" && exit 1)
-        test -f app/build.gradle || (echo "Missing file: app/build.gradle" && exit 1)
+      run: test -f gradlew && test -f gradle/wrapper/gradle-wrapper.jar && test -f settings.gradle && test -f app/build.gradle
 
     - name: Set up JDK 17
       uses: actions/setup-java@v4
@@ -93,25 +70,18 @@ jobs:
         echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
         echo "PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH" >> $GITHUB_ENV
 
-    - name: Install Android SDK packages (if needed)
+    - name: Install Android SDK packages
       run: |
         yes | sdkmanager --licenses
         sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2" || true
 
     - name: Create local.properties (Controller)
       working-directory: controller_app
-      run: |
-        echo "sdk.dir=$ANDROID_HOME" > local.properties
+      run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
     - name: Build Controller App APK
       working-directory: controller_app
       run: chmod +x gradlew && ./gradlew assembleDebug
-
-    - name: Capture Controller Build Diagnostics
-      if: always()
-      run: |
-        mkdir -p controller_logs
-        cp -r controller_app/app/build/reports controller_logs/ 2>/dev/null || echo "No build reports"
 
     - name: Upload Controller APK Artifact
       uses: actions/upload-artifact@v4
@@ -119,11 +89,3 @@ jobs:
         name: controller-app-debug-apk
         path: controller_app/app/build/outputs/apk/debug/app-debug.apk
         retention-days: 30
-
-    - name: Upload Controller Build Diagnostics
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: controller-build-diagnostics
-        path: controller_logs/
-        retention-days: 7
